@@ -2,7 +2,7 @@
 
 ## What is Token Usage?
 
-A free desktop app for macOS, Windows and Linux that shows how much you use Claude Code and OpenAI Codex: tokens, plan limits, API-equivalent
+A free, open-source desktop app for macOS, Windows and Linux that shows how much you use Claude Code and OpenAI Codex: tokens, plan limits, API-equivalent
 cost, and which projects, models and sessions use the most.
 
 ## How do I see my Claude Code token usage?
@@ -56,6 +56,10 @@ No, only Claude Code and Codex. The claude.ai app keeps no token logs on your co
 ## Why does my computer warn me when I open it?
 
 The builds aren't signed with an Apple or Microsoft certificate. [What to do](INSTALL.md#first-launch).
+
+## Is it open source?
+
+Yes, under the [MIT license](../LICENSE).
 
 ## Is it made by Anthropic or OpenAI?
 
