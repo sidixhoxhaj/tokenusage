@@ -13,6 +13,7 @@
   <a href="https://github.com/sidixhoxhaj/tokenusage/releases/latest"><img src="https://img.shields.io/github/v/release/sidixhoxhaj/tokenusage?label=version" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-1f4e8c" alt="Works with Claude Code and Codex">
   <img src="https://img.shields.io/badge/telemetry-none-2e7d32" alt="No telemetry">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f4e8c" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -40,7 +41,7 @@
   <sub>All videos and pictures show sample data.</sub>
 </p>
 
-**Token Usage is a free desktop app for macOS, Windows and Linux that tracks your Claude Code and OpenAI
+**Token Usage is a free, open-source desktop app for macOS, Windows and Linux that tracks your Claude Code and OpenAI
 Codex usage.** It shows tokens, plan limits, what each session would cost at API prices, and which
 projects, models and sessions use the most.
 
@@ -94,7 +95,7 @@ click **More info → Run anyway**. More in the [install guide](docs/INSTALL.md)
 | **Runs on** | macOS (Apple Silicon and Intel), Windows, Linux (`.deb` and `.rpm`) |
 | **Reads** | Session logs in `~/.claude/projects` and `~/.codex/sessions` |
 | **Needs** | Claude Code or Codex on the same computer. No API key, account or proxy |
-| **Price** | Free |
+| **Price** | Free and open source (MIT) |
 | **Privacy** | Works from local logs, no telemetry. Optional sync to your own Supabase project |
 | **Built with** | Tauri 2, Rust, React and TypeScript |
 | **Earlier name** | MyCode Stats |
@@ -196,5 +197,9 @@ More answers in the [FAQ](docs/FAQ.md).
 
 Found a bug or have an idea? [Open an issue](https://github.com/sidixhoxhaj/tokenusage/issues/new/choose).
 Pull requests are limited to the project's collaborators; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). You can use, change and share it, as long as you keep the copyright notice.
 
 Token Usage is an independent project, not made or endorsed by Anthropic or OpenAI.

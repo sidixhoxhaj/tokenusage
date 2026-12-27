@@ -1,6 +1,6 @@
 # Token Usage
 
-> Free desktop app for macOS, Windows and Linux that tracks Claude Code and OpenAI Codex usage from the logs already on the computer: tokens, 5-hour and weekly plan limits, API-equivalent cost, and which projects, models and sessions use the most.
+> Free, open-source desktop app for macOS, Windows and Linux that tracks Claude Code and OpenAI Codex usage from the logs already on the computer: tokens, 5-hour and weekly plan limits, API-equivalent cost, and which projects, models and sessions use the most.
 
 - Repository: https://github.com/sidixhoxhaj/tokenusage
 - Download: https://github.com/sidixhoxhaj/tokenusage/releases/latest
@@ -8,6 +8,7 @@
 - Optional sync between computers sends only counts and names to a Supabase project the user owns.
 - Cost is what the tokens would cost at API prices, not what a subscriber pays.
 - Reads Claude Code and Codex only. Not claude.ai, ChatGPT or Cursor.
+- Open source under the MIT license.
 - Built with Tauri 2 (Rust and React). Independent project, not affiliated with Anthropic or OpenAI. Formerly called MyCode Stats.
 
 ## Using the app
