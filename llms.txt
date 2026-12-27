@@ -1,19 +1,29 @@
-# tokenusage
+# Token Usage
 
-> Desktop app (Tauri 2: Rust + React) that reads local Claude Code and Codex session logs and shows usage and API-equivalent token cost, with work/personal profiles and optional Supabase sync of counts only.
+> Free desktop app for macOS, Windows and Linux that tracks Claude Code and OpenAI Codex usage from the logs already on the computer: tokens, 5-hour and weekly plan limits, API-equivalent cost, and which projects, models and sessions use the most.
 
-## Start here
-- [AGENTS.md](AGENTS.md): rules, layout and commands for coding agents
-- [README.md](README.md): what it does, install, setup
+- Repository: https://github.com/sidixhoxhaj/tokenusage
+- Download: https://github.com/sidixhoxhaj/tokenusage/releases/latest
+- Needs no API key or proxy, and has no telemetry. Prompts, replies, file contents and full paths never leave the computer.
+- Optional sync between computers sends only counts and names to a Supabase project the user owns.
+- Cost is what the tokens would cost at API prices, not what a subscriber pays.
+- Reads Claude Code and Codex only. Not claude.ai, ChatGPT or Cursor.
+- Built with Tauri 2 (Rust and React). Independent project, not affiliated with Anthropic or OpenAI. Formerly called MyCode Stats.
 
-## Docs
-- [Architecture](docs/ARCHITECTURE.md): components, data flow, data model
-- [Log formats](docs/LOG-FORMATS.md): Claude Code and Codex JSONL formats and double-counting traps
-- [Security](SECURITY.md): what may leave the machine, threat model
-- [Decisions](docs/adr/README.md): architecture decision records
+## Using the app
 
-## Code
-- [crates/core/src](crates/core/src): parsing, aggregation, pricing, profiles, Supabase sync
-- [src-tauri/src/lib.rs](src-tauri/src/lib.rs): app commands, sync session, login tracker, tray, updates
-- [src/stats.ts](src/stats.ts): UI aggregation
-- [supabase/migrations](supabase/migrations): schema with RLS
+- [README](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/README.md): what it does and how to install it
+- [Install guide](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/INSTALL.md): download, first launch, updates, uninstall
+- [User guide](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/GUIDE.md): every page and setting, accounts, profiles, how cost works
+- [FAQ](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/FAQ.md): short answers to common questions
+- [Sync guide](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/SYNC.md): several computers through your own Supabase project
+- [Security and privacy](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/SECURITY.md): every field that may leave the computer, threat model
+
+## Working on the code
+
+- [AGENTS.md](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/AGENTS.md): rules, layout and commands for coding agents; read first
+- [Development](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/DEVELOPMENT.md): run, build, sample data, release
+- [Architecture](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/ARCHITECTURE.md): components, data flow, data model
+- [Log formats](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/LOG-FORMATS.md): Claude Code and Codex JSONL formats and double-counting traps
+- [Insights](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/INSIGHTS.md): the rules that find habits that waste tokens
+- [Decisions](https://raw.githubusercontent.com/sidixhoxhaj/tokenusage/main/docs/adr/README.md): architecture decision records

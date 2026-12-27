@@ -107,7 +107,7 @@ jobs:
     needs: build
     # Only main or a version tag can become the update every install pulls.
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
-    # The signing secrets live in this environment, limited to main and v* tags (see README).
+    # The signing secrets live in this environment, limited to main and v* tags (see docs/DEVELOPMENT.md).
     environment: release
     runs-on: ubuntu-22.04
     permissions:

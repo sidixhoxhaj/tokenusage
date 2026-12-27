@@ -1,19 +1,60 @@
-# Token Usage
+<p align="center">
+  <img src="src-tauri/icons/128x128@2x.png" alt="Token Usage app icon" width="112">
+</p>
 
-A small desktop app for macOS, Windows and Linux that shows how much you use **Claude Code** and **Codex**:
-tokens, API-equivalent cost, and what uses the most. It reads the logs those tools already keep on your
-machine. You can optionally combine several machines through your own Supabase project.
+<h1 align="center">Token Usage</h1>
 
-- **Cost and tokens over time**, split by tool
-- **When you use it**: weekday × hour heatmap and a 12-month calendar (local time)
-- **What uses the most**: projects, models, accounts, machines, sessions, tool calls, subagent share
-- **Work and personal profiles**: split usage by profile, even when both accounts share one `~/.claude` folder
-- **Several accounts**: every Claude or Codex config folder is its own account (e.g. `~/.claude` and `~/.claude-work`)
-- **Light**: built with [Tauri](https://tauri.app), so it uses the system webview. Installers are about 5–10 MB.
+<p align="center">
+  <strong>See where your Claude Code and Codex tokens go.</strong><br>
+  Usage, plan limits and cost, from the logs already on your computer.
+</p>
+
+<p align="center">
+  <a href="https://github.com/sidixhoxhaj/tokenusage/releases/latest"><img src="https://img.shields.io/github/v/release/sidixhoxhaj/tokenusage?label=version" alt="Latest version"></a>
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-1f4e8c" alt="Works with Claude Code and Codex">
+  <img src="https://img.shields.io/badge/telemetry-none-2e7d32" alt="No telemetry">
+</p>
+
+<p align="center">
+  <a href="https://github.com/sidixhoxhaj/tokenusage/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-1f4e8c?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" height="32"></a>
+  <a href="https://github.com/sidixhoxhaj/tokenusage/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-1f4e8c?style=for-the-badge" alt="Download for Windows" height="32"></a>
+  <a href="https://github.com/sidixhoxhaj/tokenusage/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-1f4e8c?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux" height="32"></a>
+</p>
+
+<p align="center">
+  <a href="docs/INSTALL.md">Install guide</a> ·
+  <a href="docs/GUIDE.md">User guide</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="SECURITY.md">Privacy</a>
+</p>
+
+<p align="center">
+  <a href="docs/media/tour.mp4"><img src="docs/media/tour.gif" alt="Tour of Token Usage: overview, plan limits, activity heatmap, session details, insights and projects"></a>
+</p>
+
+<p align="center">
+  <strong>Watch:</strong>
+  <a href="docs/media/tour.mp4">Full tour (49 s)</a> ·
+  <a href="docs/media/sessions.mp4">Find your biggest sessions (34 s)</a> ·
+  <a href="docs/media/insights.mp4">Use fewer tokens (32 s)</a><br>
+  <sub>All videos and pictures show sample data.</sub>
+</p>
+
+**Token Usage is a free desktop app for macOS, Windows and Linux that tracks your Claude Code and OpenAI
+Codex usage.** It shows tokens, plan limits, what each session would cost at API prices, and which
+projects, models and sessions use the most.
+
+## Why Token Usage
+
+- **Know before you hit a limit.** See your 5-hour and weekly limits, when they reset, and whether you're on pace to run out.
+- **Find what uses your tokens.** Break usage down by project, model, session, subagent, MCP server and skill.
+- **Use fewer tokens.** Insights points out habits that use more than needed and says what to do about each one.
+- **Keep it private.** No API key, no proxy, no telemetry. Your prompts and code stay on your computer.
+- **Keep your history.** Your counts stay after Claude Code deletes its old logs.
 
 ## Install
 
-Download the installer for your system from the [Releases](../../releases) page:
+Download the installer for your system from the [latest release](../../releases/latest):
 
 | System | File |
 |---|---|
@@ -23,151 +64,137 @@ Download the installer for your system from the [Releases](../../releases) page:
 | Ubuntu, Debian | `Token.Usage_x.y.z_amd64.deb` |
 | Fedora | `Token.Usage-x.y.z-1.x86_64.rpm` |
 
-The builds are not signed with an Apple or Microsoft certificate, so the first launch needs one extra step:
+The builds aren't signed with an Apple or Microsoft certificate, so the first launch needs one extra step. On
+macOS, open the app once, then click **Open Anyway** in **System Settings → Privacy & Security**. On Windows,
+click **More info → Run anyway**. More in the [install guide](docs/INSTALL.md).
 
-- **macOS**: open the app once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
-  Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Token Usage.app"`
-- **Windows**: on the SmartScreen prompt click **More info → Run anyway**
+## Features
 
-**Updates:** on Mac and Windows the app updates itself. It checks once a day, shows a banner, and
-installs only after you click **Update & Restart**. Updates are signed, and the app refuses any that
-aren't. On Linux it tells you when a new `.deb` or `.rpm` is out. Turn checks off in **Settings →
-Updates**.
+- **Plan limits:** how much of your 5-hour and weekly limits you've used, when they reset, and whether you're on
+  pace to run out. Also in the menu bar or system tray.
+- **Tokens over time:** today, the last 7, 30 or 90 days, and every day of the year.
+- **When you work:** a heatmap by weekday and hour.
+- **What uses the most:** projects, models, sessions, tool calls, MCP servers, skills, subagents and hooks.
+- **Every session:** search, sort and filter them, see what each would cost at API prices, and copy the command
+  to resume it.
+- **Insights:** habits that use more tokens than needed, and what to do about each one.
+- **Work and personal:** split usage by profile and account, even when they share one `~/.claude` folder.
+- **All your computers:** optional sync through your own Supabase project. Only counts are sent, never prompts or code.
 
-To make a new release, bump `version` in `src-tauri/tauri.conf.json`, then open **Actions → Release
-→ Run workflow** (or push a matching tag like `v1.1.0`). It builds all installers, signs the
-updates and publishes them. It needs a GitHub environment named `release` (Settings →
-Environments), limited to the `main` branch and `v*` tags, with two secrets: `TAURI_SIGNING_PRIVATE_KEY`
-and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (ADR 0017). Only `main` or a version tag can publish.
+| | |
+|---|---|
+| ![Overview page with today's tokens, total tokens and plan limits for three accounts](docs/media/overview.png) | ![Activity page with a weekday by hour heatmap and tokens per day](docs/media/activity.png) |
+| ![Session details with tokens, API cost, duration and the resume command](docs/media/session-details.png) | ![Insights page listing habits that use extra tokens](docs/media/insights-page.png) |
 
-## Where the data comes from
+## Supported tools and systems
 
-| Tool | Folder | Account name |
-|---|---|---|
-| Claude Code | `~/.claude/projects`, `~/.config/claude/projects`, `~/.claude-*/projects`, `$CLAUDE_CONFIG_DIR` | email from that folder's login, else the folder name |
-| Codex | `~/.codex/sessions`, `~/.codex/archived_sessions`, `~/.codex-*`, `$CODEX_HOME` | email from `auth.json`, else the folder name |
+| | |
+|---|---|
+| **Works with** | Claude Code (Anthropic) and Codex (OpenAI) |
+| **Runs on** | macOS (Apple Silicon and Intel), Windows, Linux (`.deb` and `.rpm`) |
+| **Reads** | Session logs in `~/.claude/projects` and `~/.codex/sessions` |
+| **Needs** | Claude Code or Codex on the same computer. No API key, account or proxy |
+| **Price** | Free |
+| **Privacy** | Works from local logs, no telemetry. Optional sync to your own Supabase project |
+| **Built with** | Tauri 2, Rust, React and TypeScript |
+| **Earlier name** | MyCode Stats |
 
-On Windows `~` is your user folder (`C:\Users\<you>`). You can add other folders and rename accounts in **Settings**.
+## How it works
 
-**Using two Claude accounts:** give each one its own config folder, e.g.
+1. **Find:** Claude Code and Codex write a log of every session on your computer. The app finds their folders,
+   including extra ones such as `~/.claude-work`.
+2. **Count:** it reads the token counts in those logs and adds them up per hour, project, model and session. Claude Code
+   repeats the same usage on several lines, and Codex logs running totals, so the app removes duplicates and counts
+   only what's new.
+3. **Price:** it multiplies each kind of token by its API price from the public
+   [LiteLLM price list](https://github.com/BerriAI/litellm). A built-in list is used offline.
+4. **Keep:** it saves the counts, so your history stays after Claude Code deletes old logs (after 30 days by default).
+
+It never sits between you and the API, so it uses no tokens and doesn't change your requests. The one setting it can change
+is Claude Code's status line: if you turn on Claude plan limits, the app uses it to read them, and undoes the change when you turn
+them off.
+
+## Privacy
+
+Everything works offline from logs on your computer. **Prompts, replies, file contents and full paths never leave
+it.** If you turn on sync, only counts and names go to a Supabase project you own. The app also downloads a public price
+list and checks GitHub for updates. [SECURITY.md](SECURITY.md) lists every field that can leave the device.
+
+## What it doesn't do
+
+- **Other tools:** it tracks only Claude Code and Codex, not claude.ai chats, ChatGPT or Cursor.
+- **Your bill:** it doesn't show what Anthropic or OpenAI charge you.
+- **Deleted logs:** it can't recover logs deleted before you first ran it.
+- **Claude limits on API keys:** Claude plan limits need a Pro or Max plan.
+- **Phones:** there is no mobile app.
+
+## FAQ
+
+Token Usage answers questions like these:
+
+- How many tokens did I use in Claude Code or Codex today, this week or this month?
+- How close am I to my 5-hour or weekly limit, and when does it reset?
+- What would my Claude Pro, Claude Max or ChatGPT plan usage cost at API prices?
+- Which project, model or session used the most tokens?
+- How much do subagents, MCP servers, skills and hooks add?
+- Why do I reach my limit so fast, and what can I change?
+- How is my usage split between work and personal accounts, or between computers?
+
+**How do I check my Claude Code token usage?** Install Token Usage and open it. It finds your logs and shows your usage
+right away.
+
+**How do I check my Codex usage?** The same way: Codex appears next to Claude Code. Codex versions before about 0.30 didn't log
+token counts, so those sessions are missing.
+
+**How do I see my Claude Code weekly limit?** Turn on **Settings → General → Show Claude plan limits**. It appears after your
+next message in Claude Code. Codex limits need no setup.
+
+**How can I use fewer tokens?** Open **Insights**. It finds habits such as very long sessions, huge command output, or Opus used for
+small edits, and says what to do about each one. It uses fixed rules, not AI.
+
+**Can I get the data as JSON?** Yes, with the command-line tool in this repo (needs Rust):
 
 ```sh
-alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
+cargo run -p tokenusage-core --bin tokenusage-cli            # summary in the terminal
+cargo run -p tokenusage-core --bin tokenusage-cli -- --json  # all data as JSON
 ```
 
-Folders named `~/.claude-something` are picked up automatically.
+The JSON includes project names, folder paths and account emails, so check it before you share it.
 
-## Insights
+<details>
+<summary><strong>What do the numbers mean?</strong></summary>
 
-The **Insights** page looks at the last 30 days of logs on this device and points out habits that use
-more tokens than needed: sessions that run too long, huge command output, coming back to an old session
-after a break, Opus doing simple agent work, a long `CLAUDE.md`, and more. Each one shows about how much
-of your usage it took and what to do about it. It uses fixed rules, not a model, and nothing it finds
-leaves your device. Details in [docs/INSIGHTS.md](docs/INSIGHTS.md).
+| Term | Meaning |
+|---|---|
+| **Tokens** | Fresh input + output + cache reads + cache writes. Reasoning tokens are already part of output. |
+| **Cache reads** | The part of a session the model has already seen, sent again with each request. Usually most of the total, and much cheaper than fresh input. |
+| **Cost** | What the same tokens would cost at API prices. On a subscription you pay your plan's price, not this. |
+| **5-hour and weekly limits** | How much of your plan's limit is used, as reported by Claude Code or Codex. |
+| **Session** | One conversation in Claude Code or Codex. |
+| **Subagent** | A helper agent that a session starts. Its tokens are counted and also shown as a share. |
+| **Account** | One Claude Code or Codex config folder, named after the email it's logged in to. |
+| **Profile** | A group you define, such as Work or Personal, set by folder, project or account. |
 
-## Profiles (work / personal)
+</details>
 
-The logs don't say which account was used, so the app decides each session's profile in this order:
+More answers in the [FAQ](docs/FAQ.md).
 
-1. **Config folder rule**, e.g. `~/.claude-work` → Work
-2. **Project folder rule**, e.g. `~/work` or `*/company/*` → Work
-3. **The account logged in at the time.** The app checks every 30 seconds which account each folder is
-   logged in to (the `/login` email for Claude Code, `auth.json` for Codex) and remembers when it changes.
-   Assign accounts to profiles in Settings, e.g. `me@company.com` → Work.
-4. **The default profile**
+## Documentation
 
-Rule 3 only works while the app is running, so closing the window keeps it in the menu bar / tray
-(**Quit** from there to stop it). Turn on **Start at login** in Settings so it's always running. Usage from
-before the app was installed goes to the first account it saw in that folder; use project folder rules to fix
-that if needed.
-
-**About cost:** it's what the tokens would cost at API prices. Prices come from the public
-[LiteLLM price list](https://github.com/BerriAI/litellm), refreshed daily, with a built-in fallback.
-On a Pro/Max or ChatGPT plan you don't pay this, but it's a fair way to compare what uses the most.
-Models without a known price use their family's price and are listed under Settings → About the numbers.
-
-## Sync between machines (optional)
-
-Each machine sends only **counts** to your own Supabase project: tokens per hour, model, project folder
-name, session id, start and end times, and tool-call counts. **Prompts, replies, file contents and full
-paths never leave the machine.** Rows are protected by row-level security, so only your login can read
-them. The login is kept in a file only your user can read (apps running as you can read it too; see
-[SECURITY.md](SECURITY.md)). Signing out revokes it on all your machines.
-
-Setup (once), the easy way:
-
-1. In the app's setup (or **Settings → Account → Set Up…**) turn on sync. Create a token at
-   [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) (the app
-   shows the address with a Copy button) and paste it. Either kind of token works:
-   - **For one project:** give it Database (read and write), API key secrets (read) and Project
-     settings (read). The app uses that project; if it isn't listed, paste the project's URL.
-   - **For your organization** (or a legacy token): the app can also create a new project.
-2. Pick a project, or let the app create a free one, then choose the email and password you'll sign in
-   with. The app adds the tables and security rules, turns off public sign-ups on a project it
-   created, and creates your account. The token isn't saved: delete it in Supabase afterwards.
-3. On your other computers, do the same and pick the same project (or enter its URL and key and sign in).
-
-Or by hand:
-
-1. Create a Supabase project, or use an existing one (all tables are prefixed `tokenusage_`).
-2. Open **SQL Editor** and run the files in [`supabase/migrations/`](supabase/migrations/) in order.
-   A project set up for MyCode Stats (tables starting with `mycode_`) needs only the files it hasn't run
-   yet. Once `0005_rename_to_tokenusage.sql` has run, don't run 0001–0004 again.
-3. Go to **Authentication → Users → Add user** and create a user with an email and password.
-4. Go to **Authentication → Sign In / Providers** and turn off **Allow new users to sign up**.
-5. Copy the **Project URL** and the **publishable key** from **Project Settings → API Keys**.
-
-With manual setup, open **Settings → Account → Set Up…** on every machine, choose **Already have a project?**,
-paste the URL and key, and sign in. Each refresh
-pushes only changed rows and pulls the other machines' rows. **Delete this machine's synced data** removes
-everything that machine uploaded. A computer you no longer use (or one that was renamed) can be removed under
-**Settings → Devices → Remove**; it disappears from all your devices on their next sync.
+| For | Read |
+|---|---|
+| Installing, updating, uninstalling | [Install guide](docs/INSTALL.md) |
+| What every page and setting does | [User guide](docs/GUIDE.md) |
+| Several computers | [Sync guide](docs/SYNC.md) |
+| Quick answers | [FAQ](docs/FAQ.md) |
+| What leaves your computer | [Security and privacy](SECURITY.md) |
+| How it works | [Architecture](docs/ARCHITECTURE.md), [log formats](docs/LOG-FORMATS.md), [decisions](docs/adr/README.md) |
+| Building it yourself | [Development](docs/DEVELOPMENT.md) |
+| AI assistants and coding agents | [llms.txt](llms.txt), [AGENTS.md](AGENTS.md) |
 
 ## Feedback
 
 Found a bug or have an idea? [Open an issue](https://github.com/sidixhoxhaj/tokenusage/issues/new/choose).
 Pull requests are limited to the project's collaborators; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Development
-
-Needs Node 22+ and Rust (stable). On Linux also install the
-[Tauri prerequisites](https://tauri.app/start/prerequisites/) and `libdbus-1-dev`.
-
-```sh
-npm install
-npm run tauri dev        # run the app
-npm run tauri build      # build an installer for this system
-cargo test -p tokenusage-core
-```
-
-Browser preview with sample data (no Tauri needed):
-
-```sh
-python3 scripts/make-demo-logs.py /tmp/demo-home
-HOME=/tmp/demo-home cargo run -p tokenusage-core --bin tokenusage-cli -- --json --offline --cases > public/demo.json
-python3 scripts/make-demo-logs.py --add-history public/demo.json   # past Claude Code weeks
-npm run dev              # open http://localhost:1420
-                         # add ?platform=windows or ?platform=linux for the other skins,
-                         # ?onboarding=1 for the first-run setup
-```
-
-There's also a terminal summary: `cargo run -p tokenusage-core --bin tokenusage-cli`.
-
-App icons for every platform (and the tray glyph) come from `python3 scripts/make-icons.py`
-(needs `rsvg-convert` and Pillow).
-
-### Docs
-
-- [AGENTS.md](AGENTS.md): instructions for AI coding agents (also loaded by Claude Code via CLAUDE.md)
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/LOG-FORMATS.md](docs/LOG-FORMATS.md), [SECURITY.md](SECURITY.md)
-- [docs/adr/](docs/adr/README.md): architecture decision records
-
-### Layout
-
-```
-crates/core/        Rust: log parsers, pricing, Supabase sync, CLI
-src-tauri/          Tauri app shell and commands
-src/                React dashboard (no chart library; plain SVG and CSS)
-supabase/           Database schema with row-level security
-.github/workflows/  CI and release builds for macOS, Windows and Linux
-```
+Token Usage is an independent project, not made or endorsed by Anthropic or OpenAI.

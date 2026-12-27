@@ -40,7 +40,7 @@ src/                  React UI (no chart library)
   components/           Organisms: Sidebar, Screen (page header + scroll), Filters, Charts.tsx (SVG)
   views/                Screens: Overview, Usage (Activity), Sessions (all, from Activity), Projects, Insights, Settings, Onboarding
 supabase/migrations/  Database schema (tables prefixed tokenusage_)
-scripts/              Demo log generator, icon builder, release manifest (signature check)
+scripts/              Demo log generator, video and screenshot recorder, icon builder, release manifest (signature check)
 ```
 
 ## Commands
@@ -54,7 +54,7 @@ cargo run -p tokenusage-core --bin tokenusage-cli            # summary of this m
 cargo run -p tokenusage-core --bin tokenusage-cli -- --json  # full dataset as JSON
 ```
 
-UI preview without Tauri: generate demo data (see README → Development), then `npm run dev`.
+UI preview without Tauri: generate demo data (see docs/DEVELOPMENT.md), then `npm run dev`.
 
 Before finishing any change, run `cargo test -p tokenusage-core` and `npm run build`. If you touched
 `src-tauri`, also run `cargo check -p tokenusage`.
